@@ -50,7 +50,7 @@ ax.set_yticks([])
 for x,c,t in [(14,AQUA,"Good"),(36,GOLD,"Moderate"),(72,CORAL,"Poor")]:
     ax.text(x,1.00,t,ha="center",va="center",fontsize=11,color=c,fontweight="700")
 
-fig.text(0.062,0.962,"THE GOVERNMENT'S OWN SCORECARD, UNREPORTED AS A TREND",
+fig.text(0.062,0.962,"THE GOVERNMENT'S OWN SCORECARD, 2019 AGAINST 2026",
          fontsize=10,color=AQUA,ha="left",va="top",fontweight="700")
 fig.text(0.062,0.905,"Seven years on, the share graded Good has halved",
          fontsize=19,fontfamily=SERIF,fontweight="bold",color=CREAM,ha="left",va="top")
