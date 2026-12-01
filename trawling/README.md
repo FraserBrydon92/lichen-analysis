@@ -57,4 +57,4 @@ The intervals are wide because there are only 15 sites. Dogger Bank is the large
 
 - Vessels under 12 metres are not covered by the ICES data.
 - Effort is aggregated to 0.05° c-squares, so cells that straddle a boundary are split by area (`edge.py` tests how much this matters).
-- Two vessels seen at Dogger Bank are thought to be guard vessels for offshore infrastructure rather than fishing boats; this could not be confirmed, so they are flagged rather than reclassified.
+- Global Fishing Watch (used only in the comparison chart) shows trawling at Dogger Bank rising after the 2022 ban. Matching its 2024 vessel list by MMSI to the Dogger Bank wind farm's notices to mariners (LF600013-MIP-DOG-NOT-0008, April 2023; LF700013-ESI-DOG-NOT-0008 Rev 02, May 2024) shows that vessels documented as guard or survey boats account for at least 81% of its 2024 hours there. Two more large vessels (15%) move the same way but are not in the notices, so they are not counted. The main analysis uses ICES data, which does not have this problem.
