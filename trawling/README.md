@@ -29,10 +29,10 @@ The ICES data are aggregated from vessel monitoring systems, which only cover ve
 6. `analysis/inference.py` and `wildboot.py`: PPML difference-in-differences with site-clustered errors, leave-one-site-out, randomisation inference on ban timing, and a wild cluster score bootstrap over the 15 site clusters.
 7. `analysis/synth.py`, then `hab.py`, `hab_sites.py` and `synth_hab.py`: synthetic controls for each banned site, first matched on pre-ban trawling, then also on habitat (donors within an L1 distance of 0.6 on habitat shares).
 8. `analysis/gap.py` and `gap2.py`: how much trawling happens inside protected sites that no ban yet covers.
-9. `analysis/metrics.py`: hours, landed value, swept-area ratio and modelled benthic status by zone and year.
+9. `analysis/metrics.py`: hours, landed value, swept-area ratio and modelled benthic status by zone and year. `analysis/value_by_gear.py`: landed value by zone, gear and year (existing bans, Stage 3 sites, Southern North Sea MPA), giving `results/value_by_gear.csv`.
 10. `analysis/scotland.py`, `wind.py`, `wind_event.py`, `inf_scot_wind.py`: Scottish waters and the offshore wind comparison.
 11. `analysis/boulders.py`: checks around the MMO's published boulder positions at Dogger Bank.
-12. Charts: `analysis/charts_v2.py`, `chart05.py`, `chart09.py`, `map.py` (house style in `lichen_style.py`). Earlier chart versions are in `analysis/archive/`.
+12. Charts: `analysis/charts_v2.py`, `chart05.py`, `chart09.py`, `map.py` (house style in `lichen_style.py`). Charts 10 to 13 (catch value, value by gear, vessels by flag, fleet market map): `analysis/charts_money.py` and `chart_marketmap.py`. Vessel counts, nationality shares and UK costs in charts 12 and 13 are typed in from the MMO Stage 3 de minimis assessment; fleet figures from the STECF 2025 Annual Economic Report. Earlier chart versions are in `analysis/archive/`.
 
 ## Main result
 
