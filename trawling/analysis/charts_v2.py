@@ -9,7 +9,7 @@ kfmt=mt.FuncFormatter(lambda v,_: f'{v/1000:.0f}k' if v>=1000 else f'{v:.0f}')
 yrs=np.arange(2016,2026); ices=[9242,12154,13504,10343,11047,7508,460,487,215,71]; gfw=[551,698,2930,3133,6388,5465,7035,9511,12876,6924]
 fig,ax=frame('Two datasets, opposite stories','Dogger Bank after the trawling ban',
  'Hours per year inside the ban area: bottom trawling recorded by vessel monitoring (ICES)\nagainst "trawler" hours inferred from ship transponders (Global Fishing Watch)',
- 'Source: ICES OSPAR technical service ospar.2026.12 (mobile bottom-contacting gear, vessels 12 m and over); Global Fishing Watch\napparent fishing effort, trawlers and dredges. Ban in force from 13 June 2022. In 2024, wind-farm guard and survey vessels made up at least 74% of GFW hours.',
+ 'Source: ICES OSPAR technical service ospar.2026.12 (mobile bottom-contacting gear, vessels 12 m and over); Global Fishing Watch\napparent fishing effort, trawlers and dredges. Ban in force from 13 June 2022. In 2024, wind-farm guard and survey vessels made up at least 81% of GFW hours.',
  plot=(0.085,0,0.86,0),plot_h=3.4)
 hgrid(ax); ax.fill_between(yrs,ices,color=AREA,alpha=0.9); glow(ax,yrs,ices,TEAL); glow(ax,yrs,gfw,GOLD)
 ax.axvline(2022.45,color=RULE,lw=1.5,ls=(0,(4,3)))
