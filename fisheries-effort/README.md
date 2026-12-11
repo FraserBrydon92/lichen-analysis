@@ -1,57 +1,17 @@
-# Fishing effort and vessel monitoring
+# Fishing effort and vessel tracking
 
-Two analyses built on Global Fishing Watch AIS data. Both are about the same
-underlying problem: fisheries oversight depends on vessels reporting their own
-positions, and the gaps in that reporting are data in their own right.
+**Question:** are more fishing vessels switching off their tracking, and what does one year of trawling at Dogger Bank look like?
 
-## Running it
+**Data:** Global Fishing Watch vessel insights, 2019-2025 (118,073 to 157,674 fishing vessels a year), and a 2024 fishing-hours export for one Dogger Bank polygon.
 
-```bash
-pip install -r ../requirements.txt
-python src/01_ais_disabling.py
-python src/02_dogger_bank_2024.py
-```
+**Method:** compared the count of vessels with a tracking gap of over 24 hours against the size of the fleet being watched each year.
 
-Raw data is not committed. See `data/raw/README.md` for what to download.
+**Finding:** the count rose 29% from 2019 to 2023, but the monitored fleet grew by a third. As a share it was flat at about 2.2%, then fell to 1.5%. The rise is mostly a bigger denominator.
 
-## `01_ais_disabling.py` — the count and the rate disagree
+![The count and the rate tell different stories](outputs/figures/ais_disabling_rate.png)
 
-Of the fishing vessels Global Fishing Watch observed each year, what share had at
-least one AIS disabling event longer than 24 hours?
+**A comparison not made:** the 2019 Dogger Bank export could not be shown to cover the same area as 2024 (57 vessels and 3,050 hours against 30 and 14,463), so no before-and-after is published. Re-exporting 2019 for the saved polygon would close it.
 
-| Year | Fishing vessels observed | Vessels disabling >24h | Rate |
-|---|---|---|---|
-| 2019 | 118,073 | 2,577 | 2.18% |
-| 2020 | 124,834 | 2,836 | 2.27% |
-| 2021 | 134,809 | 2,935 | 2.18% |
-| 2022 | 143,307 | 3,069 | 2.14% |
-| 2023 | 155,075 | 3,333 | 2.15% |
-| 2024 | 157,557 | 2,852 | 1.81% |
-| 2025 | 157,674 | 2,399 | 1.52% |
+**Main limits:** tracking gaps cannot be separated from transponder faults or poor reception, and coverage improved over the period.
 
-The count of vessels disabling rose by 29% between 2019 and 2023, then fell. The
-rate did neither: it sat flat at roughly 2.2% for five years, then dropped to 1.5%.
-The monitored fleet grew by a third over the period, and that growth is doing the
-work in the count. Reporting the count alone would describe a rise that is mostly
-a denominator.
-
-Limitations are in the script, not only in this README. The important one: disabling
-is inferred from gaps in transmission, so it cannot be separated from transponder
-faults or poor satellite reception. A second: coverage improved over the period, so
-a falling rate is partly a story about who is now being watched.
-
-## `02_dogger_bank_2024.py` — composition inside one polygon
-
-Apparent trawler effort inside the Dogger Bank query polygon in 2024: 30 vessels,
-14,463 apparent fishing hours, of which UK-flagged vessels account for essentially
-all. Five vessels account for 72% of the hours.
-
-This is a description of one year in one polygon. It is **not** an assessment of the
-bottom-trawling closure. The 2019 export that would make it a before/after cannot be
-shown to cover the same area — 57 vessels and 3,050 hours, dominated by Danish and
-Dutch flags, against 30 vessels and 14,463 hours dominated by UK flags. Half the
-vessels and five times the hours is not a plausible one-polygon time series.
-
-The comparison is maybe twenty lines of code. It is not written, because the input
-to it does not exist yet. Re-exporting 2019 against the committed polygon would
-close it.
+**Run it:** raw data must be exported from Global Fishing Watch; see `data/raw/README.md`. Full working is in [NOTES.md](NOTES.md).
